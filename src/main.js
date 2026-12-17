@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import './style.css';
 
 const root=document.querySelector('#scene'), overlay=document.querySelector('#overlay');
@@ -38,6 +39,14 @@ function car(color){
 }
 const player=car(0x08c9ed);player.position.set(0,0,5);scene.add(player);
 const rivals=[];for(let i=0;i<5;i++){const c=car([0xff4b42,0xffbd35,0x8c6cff,0xeeeeee,0x30d17d][i]);c.position.set([-7,-2.8,2.8,7,-5][i],0,-18-i*23);scene.add(c);rivals.push({mesh:c,speed:30+Math.random()*17});}
+const supercarUrl='https://cdn.mint.gg/owned-artifacts/aaf9f259c48b347ee9a6cd24e5f0cbcd5926c8b4fe7af542b1937079cbb38166';
+new GLTFLoader().load(supercarUrl,gltf=>{
+ const source=gltf.scene;const bounds=new THREE.Box3().setFromObject(source);const size=bounds.getSize(new THREE.Vector3());const scale=4.35/Math.max(size.x,size.z);source.scale.setScalar(scale);source.rotation.y=Math.PI;
+ source.position.y=-bounds.min.y*scale+.06;
+ const install=(target,paintHex)=>{while(target.children.length)target.remove(target.children[0]);const model=source.clone(true);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=o.material.clone();if(paintHex!==null&&o.material.color){const c=o.material.color; if(c.r>.15&&c.g>.08&&c.b<.8)o.material.color.setHex(paintHex); }if('metalness' in o.material)o.material.metalness=Math.max(o.material.metalness||0,.55);if('roughness' in o.material)o.material.roughness=Math.min(o.material.roughness??.6,.28);if('envMapIntensity' in o.material)o.material.envMapIntensity=1.5;}}});target.add(model);};
+ install(player,0x08c9ed);
+ const colors=[0xff4b42,0xffbd35,0x8c6cff,0xe9f1f6,0x30d17d];rivals.forEach((r,i)=>install(r.mesh,colors[i]));
+},undefined,error=>console.warn('Supercar asset failed to load; using fallback vehicles.',error));
 let mode='menu',speed=0,distance=0,elapsed=0,cameraMode='chase',steering=0,boost=100,best=Number(localStorage.getItem('vx-best')||0),credits=Number(localStorage.getItem('vx-credits')||1200),careerRace=Number(localStorage.getItem('vx-race')||1),raceType='quick';
 const keys={},touch={left:false,right:false,gas:false,brake:false};const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function showMenu(){mode='menu';overlay.innerHTML='<div class="menu"><div class="brand"><span class="brand-mark">V</span><div><div class="eyebrow">NEXT GENERATION STREET RACING</div><h1>VELOCITY <b>X</b></h1></div></div><div class="menu-bottom"><div class="tagline">OWN THE NIGHT.<br><em>RULE THE ROAD.</em></div><div class="menu-actions"><button class="primary" id="quick">QUICK RACE <span>→</span></button><button class="secondary" id="career">CAREER MODE <span>↗</span></button><div class="garage-line"><span>GARAGE <b>01 / 06</b></span><span>CREDITS <b>'+credits.toLocaleString()+'</b></span></div></div></div><div class="menu-foot"><span>DXB • NEON COAST HIGHWAY</span><span>3D ARCADE RACING</span></div></div>';document.querySelector('#quick').onclick=()=>startRace('quick');document.querySelector('#career').onclick=()=>startRace('career');}
