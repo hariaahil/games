@@ -33,7 +33,7 @@ function car(color){
  for(const x of [-.72,.72]){add(new THREE.BoxGeometry(.42,.12,.08),new THREE.MeshBasicMaterial({color:0xc8f6ff}),x,.78,-2.13);add(new THREE.BoxGeometry(.48,.12,.07),new THREE.MeshBasicMaterial({color:0xff263f}),x,.8,2.14);}
  for(const x of [-1.08,1.08])for(const z of [-1.38,1.38]){const tire=add(new THREE.CylinderGeometry(.43,.43,.28,24),rubber,x,.45,z,0,0,Math.PI/2);add(new THREE.CylinderGeometry(.25,.25,.295,16),rim,x,.45,z,0,0,Math.PI/2);add(new THREE.CylinderGeometry(.1,.1,.3,12),dark,x,.45,z,0,0,Math.PI/2);}
  add(new THREE.BoxGeometry(1.65,.08,.08),dark,0,1.03,2.03);
- const under=add(new THREE.PointLight(0x16cfff,2.2,7),new THREE.Object3D(),0,.28,0); // accent light anchored below chassis
+ const underGlow=new THREE.PointLight(0x16cfff,1.5,6);underGlow.position.set(0,.28,0);g.add(underGlow);
  return g;
 }
 const player=car(0x08c9ed);player.position.set(0,0,5);scene.add(player);
