@@ -33,4 +33,4 @@ In **Settings → Pages → Build and deployment**, the source must be **GitHub 
 
 Mobile: use the on-screen steering and throttle controls.
 
-The first release is a playable arcade-racing foundation with a procedural futuristic city, traffic rivals, camera switching, quick race and career progression. Art and physics are original procedural assets, not ripped game content.
+The first release is a playable arcade-racing foundation with a procedural futuristic city, traffic rivals, camera switching, quick race and career progression. Vehicle visuals now include a third-party CC0 GLB asset served from Mint; the city and remaining scene elements are still generated procedurally. The car asset is credited in the source history.
