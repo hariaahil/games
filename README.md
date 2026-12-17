@@ -17,7 +17,9 @@ npm run build
 
 ## Deploy
 
-Push to `main`. GitHub Actions builds the app and publishes it to GitHub Pages at `https://hariaahil.github.io/games/`.
+Push to `main`. GitHub Actions builds the app and publishes the generated `dist/` folder to GitHub Pages at `https://hariaahil.github.io/games/`.
+
+In **Settings → Pages → Build and deployment**, the source must be **GitHub Actions**.
 
 ## Controls
 
